@@ -199,11 +199,21 @@ def predict():
 
         binary_start = time.time()
 
-        binary_prediction = binary_model.predict(
-            image_array,
-            verbose=0
-        )
+       logger.info("STARTING BINARY MODEL INFERENCE")
 
+binary_start = time.time()
+
+binary_prediction = binary_model(
+    tf.convert_to_tensor(image_array),
+    training=False
+).numpy()
+
+logger.info(
+    "BINARY INFERENCE FINISHED: %.2f seconds",
+    time.time() - binary_start
+)
+
+waste_probability = float(binary_prediction[0][0])
         waste_probability = float(
             binary_prediction[0][0]
         )
